@@ -131,3 +131,7 @@ REST_FRAMEWORK = {
         "rest_framework.authentication.SessionAuthentication",
     ],
 }
+
+CORS_ALLOWED_ORIGINS = [
+    "https://bookstore-frontend-eight-swart.vercel.app"
+]
