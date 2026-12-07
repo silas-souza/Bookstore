@@ -3,6 +3,8 @@ import React, { useEffect, useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import './style.css'
 
+const API_URL = import.meta.env.VITE_API_URL || '/api'
+
 function App() {
   const [livros, setLivros] = useState([])
   const [carregando, setCarregando] = useState(true)
@@ -29,7 +31,7 @@ function App() {
     setErroLogin('')
 
     try {
-      const resposta = await fetch('/api/api-token-auth/', {
+      const resposta = await fetch(`${API_URL}/api-token-auth/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -81,7 +83,7 @@ function App() {
     setMensagemCompra('')
 
     try {
-      const resposta = await fetch('/api/orders/', {
+      const resposta = await fetch(`${API_URL}/orders/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -142,7 +144,7 @@ function App() {
 
   // CARREGAR LIVROS
   useEffect(() => {
-    fetch('/api/products/')
+    fetch(`${API_URL}/products/`)
       .then(response => {
         if (!response.ok) {
           throw new Error('Erro ao consultar a API')
